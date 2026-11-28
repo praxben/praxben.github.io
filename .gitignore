@@ -1,2 +1,4 @@
 .claude/
 review/
+node_modules/
+*.zip

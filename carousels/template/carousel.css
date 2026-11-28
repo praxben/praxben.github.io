@@ -1,0 +1,127 @@
+/* PraxBen Instagram carousel template — 1080 x 1350 (4:5 portrait) */
+
+@font-face { font-family: 'Young Serif'; src: url('fonts/YoungSerif-Regular.ttf') format('truetype'); font-weight: 400; }
+@font-face { font-family: 'Libre Caslon Display'; src: url('fonts/LibreCaslonDisplay-Regular.ttf') format('truetype'); font-weight: 400; }
+@font-face { font-family: 'Inter'; src: url('fonts/Inter-Light.ttf') format('truetype'); font-weight: 300; }
+@font-face { font-family: 'Inter'; src: url('fonts/Inter-Regular.ttf') format('truetype'); font-weight: 400; }
+@font-face { font-family: 'Inter'; src: url('fonts/Inter-Medium.ttf') format('truetype'); font-weight: 500; }
+@font-face { font-family: 'Inter'; src: url('fonts/Inter-Bold.ttf') format('truetype'); font-weight: 700; }
+
+:root {
+  --w: 1080px;
+  --h: 1350px;
+  --ink: #111111;
+  --paper: #ffffff;
+  --rule: #3a3a3a;
+  --frame: #8a8a8a;
+  --margin-x: 106px;
+  --serif: 'Young Serif', 'Times New Roman', serif;
+  --label-serif: 'Libre Caslon Display', 'Times New Roman', serif;
+  --sans: 'Inter', 'Helvetica Neue', Arial, sans-serif;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  background: #d9d9d9;
+  font-family: var(--sans);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+.deck { display: flex; flex-direction: column; align-items: center; gap: 40px; padding: 40px 0; }
+body.export .deck { padding: 0; gap: 0; }
+
+.slide {
+  position: relative;
+  width: var(--w);
+  height: var(--h);
+  overflow: hidden;
+  background: var(--paper);
+  flex: none;
+}
+
+/* Thin inset frame used on cover, closing and sources slides */
+.frame { position: absolute; inset: 44px; border: 1.5px solid var(--frame); pointer-events: none; z-index: 3; }
+
+.handle {
+  position: absolute; left: 0; right: 0; bottom: 92px;
+  text-align: center; font: 400 27px/1 var(--sans); letter-spacing: 0.01em; z-index: 4;
+}
+
+/* ---------- Cover ---------- */
+.cover { background: #000; color: #fff; }
+.cover .photo {
+  position: absolute; inset: 0;
+  background-size: cover; background-position: var(--pos, center);
+  filter: grayscale(1) contrast(var(--contrast, 1.1)) brightness(var(--brightness, 0.62));
+  transform: scale(var(--zoom, 1));
+}
+.cover .shade {
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse at 50% 45%, rgba(0,0,0,0) 35%, rgba(0,0,0,.55) 100%),
+    linear-gradient(180deg, rgba(0,0,0,.15) 0%, rgba(0,0,0,0) 30%, rgba(0,0,0,.25) 100%);
+}
+.cover .frame { border-color: rgba(255,255,255,.55); border-width: 1px; }
+.cover .titles {
+  position: absolute; left: 70px; right: 70px; top: var(--title-top, 46%);
+  text-align: center; z-index: 4;
+  text-shadow: 0 2px 18px rgba(0,0,0,.35);
+}
+.cover .kicker { font: 300 44px/1.1 var(--sans); text-transform: uppercase; letter-spacing: 0.01em; }
+.cover .title { font: 400 98px/1.0 var(--serif); text-transform: uppercase; letter-spacing: 0.005em; margin-top: 10px; }
+.cover .handle { color: #fff; bottom: 72px; }
+
+/* ---------- Text slides (intro + body) ---------- */
+.text-slide .content {
+  position: absolute; left: var(--margin-x); right: var(--margin-x);
+  top: 252px; bottom: 296px;
+  display: flex; flex-direction: column;
+}
+.text-slide.no-label .content { top: 134px; }
+.text-slide .label {
+  font: 400 33px/1 var(--label-serif); text-transform: uppercase; letter-spacing: 0.01em;
+  margin-bottom: 76px; flex: none;
+}
+.text-slide .body {
+  font-family: var(--sans); font-weight: 400;
+  font-size: var(--fs, 40px); line-height: 1.42; letter-spacing: -0.01em;
+  padding-right: 52px;
+}
+.text-slide .body p + p { margin-top: 0; }
+.text-slide .body.spaced p + p { margin-top: 0.6em; }
+.text-slide .body em { font-style: italic; }
+.text-slide .body strong { font-weight: 700; }
+
+.text-slide .footer {
+  position: absolute; left: var(--margin-x); right: 98px; top: 1062px;
+  border-top: 1.5px solid var(--rule);
+  display: flex; justify-content: space-between; align-items: center;
+  padding-top: 12px;
+}
+.text-slide .takeaway { font: 400 32px/1.25 var(--sans); letter-spacing: -0.005em; }
+.text-slide .arrow { width: 84px; height: 32px; flex: none; margin-left: 24px; }
+
+/* ---------- Closing ---------- */
+.closing .titles {
+  position: absolute; left: 80px; right: 80px; top: 50%; transform: translateY(-46%);
+  text-align: center;
+}
+.closing .kicker { font: 700 40px/1.1 var(--sans); text-transform: uppercase; letter-spacing: 0.005em; }
+.closing .title { font: 400 var(--closing-fs, 100px)/1.0 var(--serif); text-transform: uppercase; margin-top: 6px; }
+.closing .title span { display: block; }
+
+/* ---------- Sources ---------- */
+.sources .heading {
+  position: absolute; left: 70px; right: 70px; top: 112px;
+  text-align: center; font: 400 80px/1.05 var(--serif); text-transform: uppercase;
+}
+.sources .list {
+  position: absolute; left: 112px; right: 150px; top: 360px; bottom: 190px;
+  font: 400 var(--fs, 37px)/1.5 var(--sans); letter-spacing: -0.003em;
+  list-style: none;
+}
+.sources .list li::before { content: '-'; }
+.sources .list em { font-style: normal; }
+.sources .handle { bottom: 100px; }
