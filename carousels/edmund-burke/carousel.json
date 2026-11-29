@@ -5,7 +5,8 @@
     "title": "Edmund Burke",
     "image": "cover.jpg",
     "position": "center 20%",
-    "brightness": 0.62,
+    "brightness": 0.8,
+    "contrast": 1.15,
     "titleTop": "60%"
   },
   "intro": {
