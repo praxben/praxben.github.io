@@ -319,6 +319,58 @@ window.BOOKS = [
 ["Confrontational Politics", "H. L. Richardson", 1998, "Conservatism", "start", "w"],
 ["Anatomy of the State", "Murray N. Rothbard", 1974, "Libertarianism", "start", ""],
 
+// ---------- Round 7 picks, from Ben's PraxBen Sources (Dropbox) ----------
+["The Skyscraper Curse", "Mark Thornton", 2018, "Austrian Economics", "start", "d"],
+["Burkina Faso: Unsteady Statehood in West Africa", "Pierre Englebert", 1996, "Capitalism vs Socialism", "mid", "d"],
+["A Great and Noble Scheme", "John Mack Faragher", 2005, "Colonialism & Slavery", "mid", "d"],
+["The Wiley Handbook of the Psychology of Mass Shootings", "Laura C. Wilson (ed.)", 2016, "Gun Control & Crime", "deep", "d"],
+["Latin American Indigenous Warfare and Ritual Violence", "Richard J. Chacon & Rubén G. Mendoza (eds.)", 2007, "History Myths", "deep", "d"],
+["North American Indigenous Warfare and Ritual Violence", "Richard J. Chacon & Rubén G. Mendoza (eds.)", 2007, "History Myths", "deep", "d"],
+["The White Pill", "Michael Malice", 2022, "History of Communism", "start", "d"],
+["The Soviet Government and the Jews, 1948–1967", "Benjamin Pinkus", 1984, "Jews & Antisemitism", "deep", "d"],
+
+// ---------- Round 6 picks, from Ben's PraxBen Sources (Dropbox) ----------
+["Modern Chile, 1970–1989: A Critical History", "Mark Falcoff", 1989, "Capitalism vs Socialism", "mid", "d"],
+["The Revolutionary Has No Clothes", "A. C. Clark", 2009, "Capitalism vs Socialism", "start", "d"],
+["The Dark Side of Church/State Separation", "Stephen Strehle", 2013, "Christianity", "deep", "d"],
+["The New Atheism, Myth, and History", "Nathan Johnstone", 2018, "Christianity", "mid", "d"],
+["When Children Became People", "O. M. Bakke", 2005, "Christianity", "mid", "d"],
+["Gun Control Myths", "John R. Lott Jr.", 2020, "Gun Control & Crime", "start", "d"],
+["Antisemitism and the American Far Left", "Stephen H. Norwood", 2013, "Jews & Antisemitism", "mid", "d"],
+["Individualism: A Reader", "George H. Smith & Marilyn Moore (eds.)", 2015, "Libertarianism", "start", "d"],
+["Property, Freedom, and Society: Essays in Honor of Hans-Hermann Hoppe", "Jörg Guido Hülsmann & Stephan Kinsella (eds.)", 2009, "Libertarianism", "mid", "d"],
+["The Essential Robert Nozick", "Aeon J. Skoble", 2020, "Libertarianism", "start", "d"],
+["Peronism and Argentina", "James P. Brennan (ed.)", 1998, "Nazism & Fascism", "mid", "d"],
+["The Economics and Politics of Race", "Thomas Sowell", 1983, "Race", "mid", "d"],
+
+// ---------- Round 5 picks, from Ben's PraxBen Sources (Dropbox) ----------
+["The Ethics of Liberty", "Murray N. Rothbard", 1982, "Libertarianism", "mid", "d"],
+["Legal Foundations of a Free Society", "Hans-Hermann Hoppe", 2021, "Libertarianism", "mid", "d"],
+["A Spontaneous Order: The Capitalist Case for a Stateless Society", "Christopher Chase Rachels", 2015, "Libertarianism", "start", "d"],
+["Seeing Like a State", "James C. Scott", 1998, "Philosophy", "deep", "d"],
+["Free Trade Under Fire", "Douglas A. Irwin", 2020, "Economics", "mid", "d"],
+["The Myth of the Entrepreneurial State", "Deirdre N. McCloskey & Alberto Mingardi", 2020, "Economics", "start", "d"],
+["Why Managers Matter: The Perils of the Bossless Company", "Nicolai J. Foss & Peter G. Klein", 2022, "Capitalism vs Socialism", "mid", "d"],
+["Antitrust: The Case for Repeal", "Dominick T. Armentano", 1999, "Austrian Economics", "mid", "d"],
+["Equal Is Unfair", "Don Watkins & Yaron Brook", 2016, "Economics", "start", "d"],
+["The Politically Incorrect Guide to the Great Depression and the New Deal", "Robert P. Murphy", 2009, "Economic History", "start", "d"],
+["Marxism: Philosophy and Economics", "Thomas Sowell", 1985, "Marxism", "mid", "d"],
+["The Cultural Revolution: A People's History, 1962–1976", "Frank Dikötter", 2016, "History of Communism", "mid", "d"],
+["The World Was Going Our Way", "Christopher Andrew & Vasili Mitrokhin", 2005, "History of Communism", "deep", "d"],
+["Blacklisted by History", "M. Stanton Evans", 2007, "US History", "mid", "d"],
+["Stalin: The Court of the Red Tsar", "Simon Sebag Montefiore", 2003, "Biography", "mid", "d"],
+["Death by Government", "R. J. Rummel", 1994, "Genocide & Democide", "mid", "d"],
+["Lethal Politics: Soviet Genocide and Mass Murder Since 1917", "R. J. Rummel", 1990, "Genocide & Democide", "deep", "d"],
+["Hitler's True Believers", "Robert Gellately", 2020, "Nazism & Fascism", "mid", "d"],
+["Fascism: Comparison and Definition", "Stanley G. Payne", 1980, "Nazism & Fascism", "mid", "d"],
+["Young Mussolini and the Intellectual Origins of Fascism", "A. James Gregor", 1979, "Nazism & Fascism", "deep", "d"],
+["The Chief Culprit: Stalin's Grand Design to Start World War II", "Viktor Suvorov", 2008, "War History", "mid", "d"],
+["The Triumph of Christianity", "Rodney Stark", 2011, "Christianity", "start", "d"],
+["Jesus and the Eyewitnesses", "Richard Bauckham", 2006, "Christianity", "deep", "d"],
+["The Historical Reliability of the Gospels", "Craig L. Blomberg", 2020, "Christianity", "mid", "d"],
+["Nihilism: The Root of the Revolution of the Modern Age", "Fr. Seraphim Rose", 1994, "Christianity", "start", "d"],
+["The Bias Against Guns", "John R. Lott Jr.", 2003, "Gun Control & Crime", "mid", "d"],
+
 ];
 
 // Ben's top picks, in order. Shown first in their topics with a "Top pick" badge.
@@ -333,5 +385,6 @@ window.TOP_PICKS = [
   "In Defense of Freedom and Related Essays",
   "Confrontational Politics",
   "Do Markets Corrupt Our Morals?",
-  "In Defense of Capitalism"
+  "In Defense of Capitalism",
+  "The New Atheism, Myth, and History"
 ];
