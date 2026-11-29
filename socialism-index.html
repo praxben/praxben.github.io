@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Presidential Socialism Index | PraxBen</title>
+<meta name="description" content="Which American presidents moved the most economic decision-making from markets to the state? Twenty presidents, eight measures and 871 scored executive orders. Adjust the weights and see how the ranking changes.">
+<meta name="theme-color" content="#0E1A28">
+
+<link rel="icon" type="image/svg+xml" href="assets/praxben_monogram_gold.svg">
+<link rel="icon" type="image/png" href="assets/praxben_monogram_gold.png">
+<link rel="apple-touch-icon" href="assets/praxben_social.png">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PraxBen">
+<meta property="og:title" content="The Presidential Socialism Index">
+<meta property="og:description" content="Twenty presidents, eight measures, 871 scored executive orders. Who moved America furthest from the market?">
+<meta property="og:url" content="https://praxben.com/socialism-index.html">
+<meta property="og:image" content="https://praxben.com/assets/praxben_social.png">
+<meta name="twitter:card" content="summary">
+
+<link rel="canonical" href="https://praxben.com/socialism-index.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cinzel:wght@500;600;700&family=Inter:wght@400;500;600&family=Libre+Baskerville:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+
+<style>
+:root{--state:#8A3B2E;--state-lo:#B98A82;--market:#4E6B4A;--market-lo:#9DB59A}
+.psi-hero{position:relative;overflow:hidden;isolation:isolate;background:radial-gradient(ellipse 60% 90% at 50% 0,rgba(207,165,82,.16),transparent 70%),radial-gradient(ellipse 120% 80% at 50% 130%,rgba(0,0,0,.5),transparent 60%),var(--grain),var(--navy);padding:90px 0 80px;text-align:center;color:var(--cream)}
+.psi-hero::before{content:"";position:absolute;inset:0;z-index:-1;opacity:.5;background-image:linear-gradient(rgba(182,137,51,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(182,137,51,.06) 1px,transparent 1px);background-size:64px 64px;-webkit-mask-image:radial-gradient(ellipse 60% 80% at 50% 30%,#000,transparent 75%);mask-image:radial-gradient(ellipse 60% 80% at 50% 30%,#000,transparent 75%)}
+.psi-hero h1{font-family:'Cinzel',serif;font-weight:700;font-size:clamp(2.2rem,5.6vw,3.8rem);line-height:1.08;margin:16px 0 18px;background:linear-gradient(180deg,#F6F0E2 20%,#D9CDB2 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.psi-hero p{font-family:'Libre Baskerville',Georgia,serif;font-style:italic;color:#C2BAA9;max-width:660px;margin:0 auto;font-size:1.05rem}
+.psi-stats{display:flex;justify-content:center;gap:44px;flex-wrap:wrap;margin-top:38px}
+.psi-stats div{text-align:center}
+.psi-stats b{display:block;font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:3rem;line-height:1;color:var(--gold-hi)}
+.psi-stats span{font-family:'Cinzel',serif;font-weight:600;font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;color:#A79F90}
+
+section.psi{padding:70px 0}
+.psi .section-head{margin-bottom:34px}
+
+/* Controls */
+.controls{background:var(--fiber),var(--stock);border:1px solid #E3DACA;padding:20px 22px;margin-bottom:26px}
+.controls .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.controls .lbl{font-family:'Cinzel',serif;font-weight:600;font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-right:4px}
+.chip{font-family:'Cinzel',serif;font-weight:600;font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;background:rgba(251,248,241,.6);color:var(--navy);border:1px solid #D6CBB6;padding:7px 14px;border-radius:40px;cursor:pointer;white-space:nowrap;transition:border-color .25s,background .25s,color .25s}
+.chip:hover{border-color:var(--gold)}
+.chip[aria-pressed="true"]{background:var(--navy);color:var(--gold);border-color:var(--navy)}
+.toggle{display:inline-flex;align-items:center;gap:8px;font-size:.9rem;color:var(--ink);cursor:pointer;margin-left:auto}
+.toggle input{accent-color:var(--navy);width:16px;height:16px}
+details.weights{margin-top:14px;border-top:1px solid var(--hair);padding-top:12px}
+details.weights summary{cursor:pointer;font-family:'Cinzel',serif;font-weight:600;font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:var(--navy)}
+details.weights summary:hover{color:var(--gold-lo)}
+.wgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px 34px;margin-top:16px}
+.wrow{display:grid;grid-template-columns:1fr 130px 34px;align-items:center;gap:10px;font-size:.88rem}
+.wrow input{accent-color:var(--gold-lo);width:100%}
+.wrow output{font-family:'Bebas Neue',sans-serif;font-size:1.2rem;color:var(--navy);text-align:right}
+.wnote{font-size:.8rem;color:var(--muted);margin-top:12px}
+.share{margin-left:8px;font:inherit;font-size:.8rem;background:none;border:1px solid #D6CBB6;padding:6px 12px;border-radius:2px;cursor:pointer;color:var(--navy)}
+.share:hover{border-color:var(--gold)}
+
+/* Ranking */
+.legend{display:flex;justify-content:space-between;font-size:.78rem;color:var(--muted);margin:0 0 8px;padding:0 4px}
+.legend b{font-weight:600}
+.legend .l{color:var(--market)}.legend .r{color:var(--state)}
+ol.rank{list-style:none;border-top:2px solid var(--gold)}
+.prow{border-bottom:1px solid #E3DACA}
+.prow>button{all:unset;box-sizing:border-box;width:100%;cursor:pointer;display:grid;grid-template-columns:44px minmax(150px,1.1fr) 2fr 64px 18px;align-items:center;gap:14px;padding:12px 6px;transition:background .25s}
+.prow>button:hover{background:linear-gradient(90deg,rgba(182,137,51,.08),transparent 80%)}
+.prow>button:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
+.prow .rk{font-family:'Bebas Neue',sans-serif;font-size:1.9rem;line-height:1;color:var(--gold)}
+.prow .nm{font-family:'Cinzel',serif;font-weight:700;font-size:.98rem;color:var(--navy);line-height:1.25}
+.prow .nm small{display:block;font-family:'Inter',sans-serif;font-weight:400;font-size:.76rem;letter-spacing:0;color:var(--muted);margin-top:2px}
+.bar{position:relative;height:16px;background:linear-gradient(90deg,transparent calc(50% - .5px),#CFC3AC calc(50% - .5px),#CFC3AC calc(50% + .5px),transparent calc(50% + .5px))}
+.bar i{position:absolute;top:2px;bottom:2px;transition:left .5s var(--ease),width .5s var(--ease),background .3s}
+.prow .sc{font-family:'Bebas Neue',sans-serif;font-size:1.35rem;text-align:right;color:var(--navy)}
+.prow .chev{width:14px;height:14px;color:var(--gold);transition:transform .3s}
+.prow.open .chev{transform:rotate(180deg)}
+.move{font-size:.7rem;margin-left:6px;font-family:'Inter',sans-serif;font-weight:600}
+.move.up{color:var(--state)}.move.dn{color:var(--market)}
+
+.detail{display:none;padding:6px 6px 26px 64px}
+.prow.open .detail{display:block}
+.mtab{width:100%;border-collapse:collapse;font-size:.88rem;margin-top:6px}
+.mtab th{font-family:'Cinzel',serif;font-weight:600;font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);text-align:left;padding:6px 8px;border-bottom:1px solid var(--hair)}
+.mtab td{padding:7px 8px;border-bottom:1px solid #EDE5D6;vertical-align:top}
+.mtab td.v{font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right}
+.mtab td.r{white-space:nowrap;text-align:right;color:var(--muted)}
+.mtab tr.na td{color:var(--dim)}
+.eo-cols{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:20px}
+.eo-cols h4{font-family:'Cinzel',serif;font-weight:700;font-size:.8rem;letter-spacing:.08em;color:var(--navy);margin-bottom:8px}
+.eo-cols ul{list-style:none;font-size:.84rem}
+.eo-cols li{padding:5px 0;border-bottom:1px dotted #E3DACA;display:grid;grid-template-columns:34px 1fr;gap:8px}
+.pill{font-family:'Bebas Neue',sans-serif;font-size:1rem;text-align:center;border-radius:2px;color:#fff;line-height:1.5}
+.pill.n2{background:var(--state)}.pill.n1{background:var(--state-lo)}.pill.p1{background:var(--market-lo)}.pill.p2{background:var(--market)}
+.eo-cols .none{color:var(--dim);font-style:italic}
+.linkish{all:unset;cursor:pointer;color:var(--gold-lo);font-size:.84rem;font-weight:600;margin-top:12px;display:inline-block}
+.linkish:hover{color:var(--navy)}
+
+/* Metric cards */
+.mcards{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.mcard{background:var(--fiber),var(--stock);border:1px solid #E3DACA;padding:24px 20px 20px;position:relative}
+.mcard::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:var(--gold)}
+.mcard .k{font-family:'Bebas Neue',sans-serif;font-size:2.2rem;line-height:1;color:rgba(182,137,51,.35);position:absolute;right:16px;top:12px}
+.mcard h3{font-family:'Cinzel',serif;font-weight:700;font-size:1rem;color:var(--navy);margin-bottom:10px;padding-right:30px;line-height:1.3}
+.mcard p{font-family:'Libre Baskerville',Georgia,serif;font-size:.84rem;line-height:1.6;color:#4A453E}
+.mcard .src{font-family:'Inter',sans-serif;font-size:.74rem;color:var(--muted);margin-top:12px;line-height:1.5}
+.mcard .cred{display:inline-block;margin-top:10px;font-family:'Cinzel',serif;font-weight:600;font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;padding:3px 8px;border:1px solid #D6CBB6;color:var(--muted)}
+.mcard .cred.s{border-color:var(--navy);background:var(--navy);color:var(--gold)}
+
+/* EO explorer */
+.eo-bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.eo-bar input[type=search]{flex:1 1 240px;font:inherit;padding:11px 13px;border:1px solid #D6CBB6;background:#FBF8F1;border-radius:2px;color:var(--ink)}
+.eo-bar select{font:inherit;font-size:.9rem;padding:10px 11px;border:1px solid #D6CBB6;background:#FBF8F1;border-radius:2px;color:var(--ink)}
+.eo-bar input:focus,.eo-bar select:focus{outline:2px solid var(--gold);outline-offset:1px}
+.eo-count{font-size:.82rem;color:var(--muted);margin-bottom:8px}
+.eo-list{list-style:none;border-top:2px solid var(--gold)}
+.eo-list li{display:grid;grid-template-columns:34px 92px 1fr 150px;gap:12px;align-items:baseline;padding:9px 4px;border-bottom:1px solid #E3DACA;font-size:.88rem}
+.eo-list .d{color:var(--muted);font-variant-numeric:tabular-nums;font-size:.8rem}
+.eo-list .t{color:var(--ink)}
+.eo-list .t em{font-style:normal;font-size:.7rem;font-family:'Cinzel',serif;font-weight:600;letter-spacing:.1em;color:var(--gold-lo);margin-left:6px}
+.eo-list .p{text-align:right;font-family:'Cinzel',serif;font-weight:600;font-size:.72rem;color:var(--navy)}
+.more{display:block;margin:20px auto 0}
+
+/* Notes */
+.notes{max-width:820px;margin:0 auto;font-family:'Libre Baskerville',Georgia,serif;font-size:.95rem;line-height:1.75;color:#3E3A34}
+.notes h3{font-family:'Cinzel',serif;font-weight:700;font-size:1.1rem;color:var(--navy);margin:28px 0 8px}
+.notes ul{padding-left:20px}.notes li{margin:6px 0}
+.notes a{color:var(--gold-lo);border-bottom:1px solid rgba(182,137,51,.4)}
+.notes a:hover{color:var(--navy)}
+
+@media(max-width:980px){.mcards{grid-template-columns:repeat(2,1fr)}.wgrid{grid-template-columns:1fr}}
+@media(max-width:700px){
+.prow>button{grid-template-columns:34px 1fr 54px 14px;gap:10px}
+.prow .bar{grid-column:2/4;grid-row:2}
+.prow .rk{font-size:1.6rem}
+.detail{padding-left:6px}
+.eo-cols{grid-template-columns:1fr}
+.mcards{grid-template-columns:1fr}
+.eo-list li{grid-template-columns:34px 1fr;row-gap:2px}
+.eo-list .d{grid-column:2;grid-row:1}
+.eo-list .t{grid-column:2}
+.eo-list .p{grid-column:2;text-align:left}
+.toggle{margin-left:0}
+.mtab small{display:none}
+.mtab td,.mtab th{padding:7px 5px}
+.mtab td.v{white-space:normal}
+.psi-stats{gap:26px}
+}
+</style>
+</head>
+<body>
+<script>document.documentElement.classList.add('js')</script>
+
+<header>
+<div class="container navbar">
+<a class="brand" href="index.html" aria-label="PraxBen home">
+<img src="assets/praxben_monogram_gold.svg" alt="">
+<span class="brand-name">PRAXBEN</span>
+</a>
+<button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+<div class="nav-wrap">
+<nav aria-label="Main">
+<ul>
+<li><a href="index.html#essays">Essays</a></li>
+<li><a href="index.html#media">Media</a></li>
+<li><a href="index.html#press">Press</a></li>
+<li><a href="library.html">Library</a></li>
+<li><a href="socialism-index.html" aria-current="page">Index</a></li>
+<li><a href="index.html#briefing">Briefing</a></li>
+<li><a href="index.html#contact">Contact</a></li>
+</ul>
+</nav>
+<ul class="social" aria-label="PraxBen on social media">
+<li><a href="https://www.tiktok.com/@prax.ben" target="_blank" rel="noopener me" aria-label="TikTok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M14 3c.4 2.8 2.3 4.6 5 4.8M14 3v12a4 4 0 1 1-4-4"/></svg></a></li>
+<li><a href="https://www.instagram.com/prax.ben/" target="_blank" rel="noopener me" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a></li>
+<li><a href="https://www.youtube.com/@praxben" target="_blank" rel="noopener me" aria-label="YouTube"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 9l5 3-5 3z" fill="currentColor"/></svg></a></li>
+<li><a href="https://praxben.substack.com" target="_blank" rel="noopener me" aria-label="Substack"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M5 4h14v2H5zM5 8h14v2H5zM5 12h14v8l-7-4-7 4z"/></svg></a></li>
+</ul>
+</div>
+</div>
+</header>
+
+<main>
+<section class="psi-hero">
+<div class="container">
+<span class="eyebrow">A PraxBen data project</span>
+<h1>The Presidential Socialism Index</h1>
+<p>No American president has abolished private property. But some moved far more of the economy from markets to the state than others. This index measures how far, president by president, from Woodrow Wilson to today.</p>
+<div class="psi-stats">
+<div><b>20</b><span>Presidencies</span></div>
+<div><b>8</b><span>Measures</span></div>
+<div><b id="eo-scored">871</b><span>Orders scored</span></div>
+</div>
+<div class="rule"></div>
+</div>
+</section>
+
+<section class="psi" id="ranking">
+<div class="container">
+<div class="section-head">
+<span class="eyebrow">The ranking</span>
+<h2 class="section-title">Who Moved America Furthest From the Market?</h2>
+<p class="section-sub">Click any president to see the numbers behind the score. Change the weights to test the result.</p>
+</div>
+
+<div class="controls">
+<div class="row" id="presets">
+<span class="lbl">View</span>
+<button class="chip" type="button" data-p="all" aria-pressed="true">All eight measures</button>
+<button class="chip" type="button" data-p="signed">Only what they signed</button>
+<button class="chip" type="button" data-p="outcomes">Only outcomes</button>
+<button class="chip" type="button" data-p="eo">Executive orders only</button>
+<label class="toggle"><input type="checkbox" id="tariffs" checked> Count tariffs and trade limits as anti-market</label>
+</div>
+<details class="weights" id="weights">
+<summary>Adjust the weights</summary>
+<div class="wgrid" id="wgrid"></div>
+<p class="wnote">Each measure is converted to a standard score (0 = the average president), then averaged using these weights. A weight of 0 drops the measure. <button class="share" type="button" id="share">Copy link to this view</button></p>
+</details>
+</div>
+
+<div class="legend"><span class="l">◀ <b>Toward the market</b></span><span class="r"><b>Toward the state</b> ▶</span></div>
+<ol class="rank" id="rank"></ol>
+</div>
+</section>
+
+<section class="psi" id="measures" style="padding-top:20px">
+<div class="container">
+<div class="section-head">
+<span class="eyebrow">The method</span>
+<h2 class="section-title">Eight Measures</h2>
+<p class="section-sub">Five are credited to whoever signed the law or order. Three track what happened while the president was in office.</p>
+</div>
+<div class="mcards" id="mcards"></div>
+</div>
+</section>
+
+<section class="psi" id="orders" style="padding-top:20px">
+<div class="container">
+<div class="section-head">
+<span class="eyebrow">The paper trail</span>
+<h2 class="section-title">Every Scored Executive Order</h2>
+<p class="section-sub">About 9,900 orders since 1913, most of them routine. These are the ones that moved the economy one way or the other.</p>
+</div>
+<div class="eo-bar">
+<input type="search" id="eo-q" placeholder="Search titles, e.g. price, tariff, seize, deregulation" aria-label="Search executive orders">
+<select id="eo-pres" aria-label="President"><option value="">All presidents</option></select>
+<select id="eo-dir" aria-label="Direction">
+<option value="">Both directions</option>
+<option value="anti">Anti-market only</option>
+<option value="pro">Pro-market only</option>
+</select>
+</div>
+<p class="eo-count" id="eo-count"></p>
+<ul class="eo-list" id="eo-list"></ul>
+<button class="btn btn-ink more" type="button" id="eo-more">Show more</button>
+</div>
+</section>
+
+<section class="psi" id="notes" style="padding-top:20px">
+<div class="container">
+<div class="section-head">
+<span class="eyebrow">Read before quoting</span>
+<h2 class="section-title">Limits and Sources</h2>
+</div>
+<div class="notes">
+<h3>What this index is and isn't</h3>
+<p>"Socialism" here means a practical thing: moving decisions about prices, production, ownership and income from markets to the government. By that standard no president was a socialist in the full sense. The index measures direction and distance, not ideology.</p>
+<h3>Known limits</h3>
+<ul>
+<li><strong>Wilson, Harding and Coolidge</strong> have no executive-order score. The public record lists only about 150 of Wilson's roughly 1,800 orders, and the gaps for Harding and Coolidge are similar, so counting them would undercount.</li>
+<li><strong>Redistribution and regulation data</strong> start in 1929 and 1950. Presidents before then are scored on the measures that exist. Trump's second term has only one year of data so far.</li>
+<li><strong>Executive orders are scored from their titles</strong> (full text exists only from Clinton on). Each order gets a score from −2 to +2. Sanctions on foreign governments or people, and civil-rights orders, count as neutral. FDR's total is so large that it is compressed on a log scale before averaging.</li>
+<li><strong>The direct-control score</strong> is a judgment call: plant seizures, nationalizations and economy-wide price controls count most; privatization and deregulation count against.</li>
+<li><strong>Pandemic years</strong> (2020–21) are skipped in the redistribution measure so emergency spending doesn't decide the Trump and Biden scores.</li>
+<li><strong>V-Dem's state ownership score</strong> misses Wilson's wartime takeovers and shows an unexplained jump in 2002. Its 2025 reading rests on a small panel of experts.</li>
+</ul>
+<h3>Sources</h3>
+<ul>
+<li>Government social benefits and GDP: U.S. Bureau of Economic Analysis, via <a href="https://fred.stlouisfed.org/series/A063RC1A027NBEA" target="_blank" rel="noopener">FRED</a>.</li>
+<li>Code of Federal Regulations pages: <a href="https://regulatorystudies.columbian.gwu.edu/reg-stats" target="_blank" rel="noopener">GW Regulatory Studies Center</a>.</li>
+<li>Top income-tax rates: <a href="https://taxfoundation.org/data/all/federal/historical-income-tax-rates-brackets/" target="_blank" rel="noopener">Tax Foundation</a>.</li>
+<li>Program costs: Congressional Budget Office, FY2025 mandatory outlays. A few splits (Medicare Part D, the Medicaid expansion, child nutrition, the EITC and Child Tax Credit) are estimates.</li>
+<li>Minimum wage: U.S. Department of Labor, via <a href="https://fred.stlouisfed.org/series/FEDMINNFRWG" target="_blank" rel="noopener">FRED</a>, adjusted with BLS consumer prices.</li>
+<li>State ownership of the economy: <a href="https://v-dem.net" target="_blank" rel="noopener">V-Dem</a> (variable v2clstown).</li>
+<li>Executive orders: <a href="https://www.presidency.ucsb.edu/documents/presidential-documents-archive-guidebook/executive-orders" target="_blank" rel="noopener">American Presidency Project</a> and the <a href="https://www.federalregister.gov/presidential-documents/executive-orders" target="_blank" rel="noopener">Federal Register</a>.</li>
+</ul>
+<p style="margin-top:22px">Data current to October 2026. Corrections welcome through the <a href="index.html#contact">contact form</a>.</p>
+</div>
+</div>
+</section>
+</main>
+
+<footer>
+<div class="container">
+<img src="assets/praxben_lockup_gold.svg" class="lockup" alt="PraxBen: Liberty. Reason. History.">
+<ul class="social" aria-label="PraxBen on social media">
+<li><a href="https://www.tiktok.com/@prax.ben" target="_blank" rel="noopener me" aria-label="TikTok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M14 3c.4 2.8 2.3 4.6 5 4.8M14 3v12a4 4 0 1 1-4-4"/></svg></a></li>
+<li><a href="https://www.instagram.com/prax.ben/" target="_blank" rel="noopener me" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a></li>
+<li><a href="https://www.youtube.com/@praxben" target="_blank" rel="noopener me" aria-label="YouTube"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 9l5 3-5 3z" fill="currentColor"/></svg></a></li>
+<li><a href="https://praxben.substack.com" target="_blank" rel="noopener me" aria-label="Substack"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M5 4h14v2H5zM5 8h14v2H5zM5 12h14v8l-7-4-7 4z"/></svg></a></li>
+</ul>
+<nav aria-label="Footer">
+<ul>
+<li><a href="index.html#essays">Essays</a></li>
+<li><a href="index.html#media">Media</a></li>
+<li><a href="index.html#press">Press</a></li>
+<li><a href="library.html">Library</a></li>
+<li><a href="socialism-index.html">Socialism Index</a></li>
+<li><a href="index.html#contact">Contact</a></li>
+</ul>
+</nav>
+<p>© 2026 PraxBen.com · Benjamin Williams</p>
+</div>
+</footer>
+
+<script>
+(function(){
+var h=document.querySelector('header'),b=h&&h.querySelector('.menu-toggle');if(!b)return;
+b.addEventListener('click',function(){var o=h.classList.toggle('open');b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Close menu':'Open menu');});
+})();
+</script>
+<script src="socialism-index-data.js"></script>
+<script src="socialism-index.js"></script>
+<script src="assets/fx.js"></script>
+<script src="/assets/analytics.js"></script>
+</body>
+</html>
