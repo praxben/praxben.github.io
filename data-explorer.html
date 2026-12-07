@@ -172,6 +172,27 @@
   font-feature-settings:"tnum";
 }
 
+/* Correlation interpretation panel */
+.ex-interpret{
+  margin-top:14px;padding:16px 20px 18px;
+  background:var(--fiber),var(--stock);
+  border-left:3px solid var(--gold);
+  border-right:1px solid var(--hair);border-top:1px solid var(--hair);border-bottom:1px solid var(--hair);
+}
+.ex-interpret-kicker{
+  display:block;
+  font-family:'Cinzel',serif;font-weight:600;
+  font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--gold-lo);margin-bottom:6px;
+}
+.ex-interpret-body{
+  font-family:'Libre Baskerville',Georgia,serif;font-style:italic;
+  font-size:.97rem;line-height:1.65;color:var(--ink);margin:0;
+}
+.ex-interpret-body strong{font-weight:700;color:var(--navy);font-style:normal}
+.ex-interpret-body em{font-style:normal;color:var(--gold-lo);font-weight:600}
+.ex-interpret-body .caveat{display:block;margin-top:8px;font-style:normal;font-family:'Inter',sans-serif;font-size:.84rem;color:var(--muted);line-height:1.55}
+
 /* Export row */
 .ex-export{
   display:flex;flex-wrap:wrap;align-items:center;gap:8px;
@@ -318,6 +339,10 @@
         <div class="chart-headline" id="ex-headline">Pick variables to begin.</div>
         <div class="chart-wrap" id="ex-chart" style="min-height: 480px;"></div>
         <div class="ex-stats" id="ex-stats"></div>
+        <div class="ex-interpret" id="ex-interpret" hidden>
+          <span class="ex-interpret-kicker">What this says</span>
+          <p class="ex-interpret-body" id="ex-interpret-body"></p>
+        </div>
         <div class="chart-source" id="ex-source">SOURCES · NERI · CHINA STATISTICAL YEARBOOK · ZHANG (2015, 2019) · HUANG (2010) · FRASER · HERITAGE · CHENG ZHIPING (2006)</div>
         <div class="ex-export">
           <span class="ex-export-label">Save chart</span>
@@ -5613,9 +5638,12 @@ function ex_render() {
 
   if (points.length === 0) {
     g.append("text").attr("x", w/2).attr("y", h/2).attr("text-anchor", "middle")
-      .style("font-family", "Fraunces, serif").style("font-size", "18px").style("fill", "var(--muted)")
+      .style("font-family", "'Libre Baskerville', Georgia, serif").style("font-size", "18px")
+      .style("font-style","italic").style("fill", "var(--muted)")
       .text("No data for this combination.");
     document.getElementById("ex-stats").innerHTML = "";
+    const interp = document.getElementById("ex-interpret");
+    if (interp) interp.hidden = true;
     return;
   }
 
@@ -5805,6 +5833,71 @@ function ex_render() {
     <div class="ex-stat"><span class="ex-stat-label">x range</span><strong>${ex_formatVal(xExt[0], xVarDef.fmt)} → ${ex_formatVal(xExt[1], xVarDef.fmt)}</strong></div>
     <div class="ex-stat"><span class="ex-stat-label">y range</span><strong>${ex_formatVal(yExt[0], yVarDef.fmt)} → ${ex_formatVal(yExt[1], yVarDef.fmt)}</strong></div>
   `;
+
+  ex_renderInterpretation(corr, points.length, xVarDef, yVarDef);
+}
+
+// Trim parenthetical unit suffixes from a variable label for prose use.
+// "GDP per capita (USD)" -> "GDP per capita". Keep it short and natural.
+function ex_cleanVarLabel(label) {
+  if (!label) return "";
+  return label.replace(/\s*\([^)]*\)\s*$/, "").trim();
+}
+
+// Plain-English interpretation of the Pearson r, updated with every chart.
+function ex_renderInterpretation(corr, n, xVarDef, yVarDef) {
+  const panel = document.getElementById("ex-interpret");
+  const body  = document.getElementById("ex-interpret-body");
+  if (!panel || !body) return;
+
+  if (corr == null || n < 3 || !isFinite(corr)) {
+    panel.hidden = true;
+    return;
+  }
+
+  const xLabel = ex_cleanVarLabel(xVarDef && xVarDef.label);
+  const yLabel = ex_cleanVarLabel(yVarDef && yVarDef.label);
+  const abs = Math.abs(corr);
+  const r2pct = Math.round(corr * corr * 100);
+
+  // Strength bands drawn from the conventional social-science reading of |r|.
+  let strength;
+  if (abs < 0.10)      strength = "essentially no";
+  else if (abs < 0.30) strength = "a weak";
+  else if (abs < 0.50) strength = "a moderate";
+  else if (abs < 0.70) strength = "a strong";
+  else if (abs < 0.90) strength = "a very strong";
+  else                 strength = "an almost perfect";
+
+  // Phrasing the direction. If the correlation is trivially small, say nothing.
+  let lead;
+  if (abs < 0.10) {
+    lead = `<strong>${xLabel}</strong> and <strong>${yLabel}</strong> show ${strength} linear relationship across these ${n} observations (<em>r</em> = ${corr.toFixed(2)}).`;
+  } else {
+    const dirWord = corr > 0 ? "rises with" : "falls as";
+    lead = `<strong>${yLabel}</strong> <em>${dirWord}</em> <strong>${xLabel}</strong> — ${strength} ${corr > 0 ? "positive" : "negative"} correlation (<em>r</em> = ${corr.toFixed(2)}), accounting for about <em>${r2pct}%</em> of the variation in ${yLabel.toLowerCase()}.`;
+  }
+
+  // Honest caveats, tuned to what the reader is actually looking at.
+  const caveats = [];
+  if (abs >= 0.10) {
+    caveats.push("A linear correlation measures association, not cause. A third variable (income, geography, institutions) may be driving both.");
+  }
+  if (n < 10) {
+    caveats.push(`Only ${n} observations — treat the number as suggestive rather than conclusive.`);
+  } else if (n < 25 && abs >= 0.30) {
+    caveats.push(`With just ${n} observations, the exact value of r can shift with a handful of outliers.`);
+  }
+  if (abs < 0.10) {
+    caveats.push("A near-zero r rules out a <em>linear</em> relationship, not every possible pattern — curved or threshold effects won't show up here.");
+  }
+
+  const caveat = caveats.length
+    ? `<span class="caveat">${caveats.join(" ")}</span>`
+    : "";
+
+  body.innerHTML = lead + caveat;
+  panel.hidden = false;
 }
 
 function ex_initEventListeners() {
