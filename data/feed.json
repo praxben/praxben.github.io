@@ -1,9 +1,14 @@
 {
  "videos": [
   {
+   "id": "FiA0HWqdJ9I",
+   "title": "Debating a Communist feat. Mochayappaccino",
+   "published": "2026-12-15T03:29:48+00:00"
+  },
+  {
    "id": "Vfoho1WtrAk",
    "title": "Debating a Former Libertarian on Socialism",
-   "published": "2026-12-13T19:20:51+00:00"
+   "published": "2026-12-14T03:09:07+00:00"
   },
   {
    "id": "IwYrAfpL0MQ",
@@ -215,5 +220,5 @@
    "published": "2022-12-12T19:33:51+00:00"
   }
  ],
- "updated": "2026-12-14T00:58:29+00:00"
+ "updated": "2026-12-15T06:43:11+00:00"
 }
