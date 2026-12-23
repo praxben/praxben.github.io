@@ -4,9 +4,10 @@
     "kicker": "Brian Thompson",
     "title": "Was Not the Villain",
     "image": "cover.jpg",
-    "position": "center 20%",
-    "brightness": 0.7,
-    "titleTop": "60%"
+    "position": "center",
+    "brightness": 0.62,
+    "titleTop": "64%",
+    "contrast": 1.1
   },
   "intro": {
     "body": [
