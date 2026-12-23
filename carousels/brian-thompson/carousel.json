@@ -49,14 +49,24 @@
       "takeaway": "Denials keep premiums down."
     },
     {
-      "label": "Coverage Saves Lives",
-      "body": "Higher premiums push people out of coverage, and coverage matters. In a randomized experiment, the IRS mailed letters about health insurance to 3.9 million taxpayers. Economists Jacob Goldin, Ithai Lurie, and Janet McCubbin found that previously uninsured adults aged 45 to 64 who got the letters were less likely to die over the next two years.",
-      "takeaway": "Affordable coverage saves lives."
+      "label": "Coverage Still Matters",
+      "body": "Higher premiums push people out of coverage, and coverage has real value. In a randomized experiment, the IRS mailed letters about health insurance to 3.9 million taxpayers. Economists Jacob Goldin, Ithai Lurie, and Janet McCubbin found that previously uninsured adults aged 45 to 64 who got the letters were slightly less likely to die over the next two years.",
+      "takeaway": "Affordable coverage matters."
     },
     {
       "label": "Where Your Premium Goes",
       "body": "Thompson's company wasn't hoarding premiums either. While he ran UnitedHealthcare, the share of premiums UnitedHealth Group spent on medical care rose from 82.6 percent in 2021 to 85.5 percent in 2024. That year, UnitedHealthcare's operating margin was 5.2 percent: about five cents on every dollar, before taxes.",
       "takeaway": "Five cents on the dollar."
+    },
+    {
+      "label": "The Death Toll Myth",
+      "body": "A popular claim holds that lack of insurance kills tens of thousands of Americans a year. One source is the Institute of Medicine's estimate of 18,000 excess deaths. Health policy researcher Richard Kronick tested it by following over 600,000 survey respondents for up to sixteen years. After adjusting for health and behavior, the risk of death was \"no different for uninsured respondents than for those covered by employer-sponsored group insurance.\" The IoM estimate, he concluded, \"is almost certainly incorrect.\"",
+      "takeaway": "The death toll was inflated."
+    },
+    {
+      "label": "What the Murder Changed",
+      "body": "The killing did not lower anyone's premiums or pay a single claim. The one change credited to the backlash came the next day, when Anthem Blue Cross Blue Shield dropped a planned policy to pay anesthesiologists based on standard procedure times from Medicare data. Anthem said the policy was meant to \"safeguard against potential anesthesia provider overbilling.\" After an outcry from doctors and state officials, it was scrapped, and overbilling stays in everyone's premiums.",
+      "takeaway": "He made nothing better."
     },
     {
       "label": "One Victim",
@@ -81,7 +91,9 @@
     "UnitedHealth Group, claims fact sheet (2024)",
     "UnitedHealth Group, annual results (2021 and 2024)",
     "Shrank, Rogstad & Parekh, \"Waste in the US Health Care System,\" JAMA",
+    "Richard Kronick, \"Health Insurance Coverage and Mortality Revisited,\" HSR",
+    "NBC News, \"Anthem Blue Cross Blue Shield Halts Anesthesia Payment Policy\" (2024)",
     "Goldin, Lurie & McCubbin, \"Health Insurance and Mortality,\" QJE"
   ],
-  "sourcesPerSlide": 10
+  "sourcesPerSlide": 6
 }
