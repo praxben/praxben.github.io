@@ -71,6 +71,7 @@
     ]
   },
   "sources": [
+    "Cremieux, \"Grading the World's Shortest Manifesto\"",
     "CBS News and NBC News, coverage of Mangione's federal plea and sentencing (2026)",
     "UnitedHealth Group, \"UnitedHealthcare to Eliminate Out-of-Pocket Costs\" (2022)",
     "UnitedHealthcare, prior authorization and Gold Card announcements",
@@ -81,5 +82,5 @@
     "Shrank, Rogstad & Parekh, \"Waste in the US Health Care System,\" JAMA",
     "Goldin, Lurie & McCubbin, \"Health Insurance and Mortality,\" QJE"
   ],
-  "sourcesPerSlide": 9
+  "sourcesPerSlide": 10
 }
