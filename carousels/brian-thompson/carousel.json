@@ -1,0 +1,85 @@
+{
+  "topic": "Brian Thompson",
+  "cover": {
+    "kicker": "Brian Thompson",
+    "title": "Was Not the Villain",
+    "image": "cover.jpg",
+    "position": "center 20%",
+    "brightness": 0.7,
+    "titleTop": "60%"
+  },
+  "intro": {
+    "body": [
+      "After Brian Thompson was killed, much of the internet decided the UnitedHealthcare CEO was the real killer and that the man who shot him was a hero.",
+      "However, the record says the opposite."
+    ],
+    "takeaway": "Look at the record.",
+    "spaced": true
+  },
+  "slides": [
+    {
+      "label": "The Murder",
+      "body": "On December 4, 2024, Luigi Mangione shot Brian Thompson in the back outside a Manhattan hotel as he walked to an investor conference. Thompson was fifty, a husband and father of two who grew up working on farms in Iowa. In August 2026, Mangione pleaded guilty in federal court and told the judge: \"I shot Mr. Thompson in Manhattan and he died.\" In December, he was sentenced to 35 years and five months.",
+      "takeaway": "He was shot in the back."
+    },
+    {
+      "label": "Cheaper Medicine",
+      "body": "In 2022, Thompson announced that UnitedHealthcare would eliminate out-of-pocket costs on its fully insured group plans for insulin and four emergency drugs: epinephrine for severe allergic reactions, glucagon for low blood sugar, naloxone for opioid overdoses, and albuterol for asthma attacks. \"We are doing what we can to shield people from the prices set by pharmaceutical companies,\" he said.",
+      "takeaway": "He made medicine cheaper."
+    },
+    {
+      "label": "Cutting Red Tape",
+      "body": "Prior authorization, where a doctor needs an insurer's approval before treatment, is one of the most hated parts of American health insurance. Under Thompson, UnitedHealthcare removed nearly 20 percent of its total prior authorization volume in 2023. In 2024, it launched a \"gold card\" program letting practices with approval rates of 92 percent or higher skip prior authorization for certain services.",
+      "takeaway": "He cut the red tape."
+    },
+    {
+      "label": "The 32 Percent Myth",
+      "body": "The viral claim that UnitedHealthcare denies 32 percent of claims was not a government finding, and the company says it came from a sample of about 2 percent of its claims. KFF's analysis of federal marketplace data found that insurers denied 19 percent of in-network claims in 2024 on average. Only 5 percent of those denials were based on medical necessity.",
+      "takeaway": "The famous number was wrong."
+    },
+    {
+      "label": "What a Denial Is",
+      "body": "UnitedHealthcare says it approves and pays about 90 percent of medical claims as soon as they are submitted. Of the rest, about half are administrative errors like missing documentation, which can be corrected. Most of the others are duplicate claims or people who were never UnitedHealthcare members. After review, it says, 98 percent of complete claims from eligible members are approved.",
+      "takeaway": "Most denials are paperwork."
+    },
+    {
+      "label": "Why Denials Exist",
+      "body": "Some claims should be denied. A 2019 study in *JAMA* estimated that fraud and abuse cost American health care $58.5 to $83.9 billion a year, and that overtreatment and low-value care cost another $75.7 to $101.2 billion. Those costs land in premiums and taxes. An insurer that approved every claim, including unproven treatments, would have to charge everyone more.",
+      "takeaway": "Denials keep premiums down."
+    },
+    {
+      "label": "Coverage Saves Lives",
+      "body": "Higher premiums push people out of coverage, and coverage matters. In a randomized experiment, the IRS mailed letters about health insurance to 3.9 million taxpayers. Economists Jacob Goldin, Ithai Lurie, and Janet McCubbin found that previously uninsured adults aged 45 to 64 who got the letters were less likely to die over the next two years.",
+      "takeaway": "Affordable coverage saves lives."
+    },
+    {
+      "label": "Where Your Premium Goes",
+      "body": "Thompson's company wasn't hoarding premiums either. While he ran UnitedHealthcare, the share of premiums UnitedHealth Group spent on medical care rose from 82.6 percent in 2021 to 85.5 percent in 2024. That year, UnitedHealthcare's operating margin was 5.2 percent: about five cents on every dollar, before taxes.",
+      "takeaway": "Five cents on the dollar."
+    },
+    {
+      "label": "One Victim",
+      "body": "No court, regulator, or investigation has found that Brian Thompson caused anyone's death. At his sentencing, even Mangione admitted the truth: \"The narrative that I could be a hero and Brian Thompson a villain is completely backwards and a gross injustice.\" Only one of these men has a victim, and his name was Brian Thompson.",
+      "takeaway": "Thompson was the victim."
+    }
+  ],
+  "closing": {
+    "kicker": "Brian Thompson",
+    "title": [
+      "The Only",
+      "Victim"
+    ]
+  },
+  "sources": [
+    "CBS News and NBC News, coverage of Mangione's federal plea and sentencing (2026)",
+    "UnitedHealth Group, \"UnitedHealthcare to Eliminate Out-of-Pocket Costs\" (2022)",
+    "UnitedHealthcare, prior authorization and Gold Card announcements",
+    "American College of Physicians, ACP Advocate (October 11, 2024)",
+    "KFF, \"Claims Denials and Appeals in ACA Marketplace Plans in 2024\"",
+    "UnitedHealth Group, claims fact sheet (2024)",
+    "UnitedHealth Group, annual results (2021 and 2024)",
+    "Shrank, Rogstad & Parekh, \"Waste in the US Health Care System,\" JAMA",
+    "Goldin, Lurie & McCubbin, \"Health Insurance and Mortality,\" QJE"
+  ],
+  "sourcesPerSlide": 9
+}
