@@ -34,6 +34,7 @@ const vars = [
   q.contrast && `--contrast:${q.contrast}`,
   q.zoom && `--zoom:${q.zoom}`,
   q.fade && `--fade:${q.fade}`,
+  q.photoHeight && `--photo-h:${q.photoHeight}`,
   q.textTop && `--text-top:${q.textTop}`,
 ].filter(Boolean).join(';');
 
@@ -45,25 +46,25 @@ const html = `<!doctype html>
 <link rel="stylesheet" href="${cssHref}">
 </head><body>
 <section class="post" style="${vars}">
-  <div class="photo" style="${q.image ? `background-image:url('${esc(q.image)}')` : ''}"></div>
+  <div class="photo-box"><div class="photo" style="${q.image ? `background-image:url('${esc(q.image)}')` : ''}"></div></div>
   <div class="shade"></div>
   <div class="frame"></div>
-  <div class="text">
+  <div class="text"><div class="inner">
     <div class="mark">“</div>
     <div class="quote">${inline(q.quote)}</div>
     <div class="rule"></div>
     <div class="who">${inline(q.author)}</div>
     ${q.source ? `<div class="source">${inline(q.source)}</div>` : ''}
-  </div>
+  </div></div>
   <div class="handle">${esc(q.handle || '@Prax.Ben')}</div>
 </section>
 <script>
 document.fonts.ready.then(() => {
-  const box = document.querySelector('.text'), quote = document.querySelector('.quote');
-  let fs = ${Number(q.fontSize) || 88};
+  const box = document.querySelector('.text'), inner = document.querySelector('.inner'), quote = document.querySelector('.quote');
+  let fs = ${Number(q.fontSize) || 80};
   quote.style.setProperty('--qs', fs + 'px');
-  while (box.scrollHeight > box.clientHeight + 1 && fs > 40) { fs -= 2; quote.style.setProperty('--qs', fs + 'px'); }
-  if (box.scrollHeight > box.clientHeight + 1) document.body.dataset.overflow = 'true';
+  while (inner.offsetHeight > box.clientHeight + 1 && fs > 40) { fs -= 2; quote.style.setProperty('--qs', fs + 'px'); }
+  if (inner.offsetHeight > box.clientHeight + 1) document.body.dataset.overflow = 'true';
   document.body.dataset.ready = 'true';
 });
 </script>
