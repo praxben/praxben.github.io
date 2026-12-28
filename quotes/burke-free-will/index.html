@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Edmund Burke</title>
+<link rel="stylesheet" href="../template/quote.css">
+</head><body>
+<section class="post" style="--pos:center 15%">
+  <div class="photo" style="background-image:url('photo.jpg')"></div>
+  <div class="shade"></div>
+  <div class="frame"></div>
+  <div class="text">
+    <div class="mark">“</div>
+    <div class="quote">The world on the whole will gain by a liberty, without which <strong>virtue cannot exist.</strong></div>
+    <div class="rule"></div>
+    <div class="who">Edmund Burke</div>
+    <div class="source"><em>Reflections on the Revolution in France</em>, 1790</div>
+  </div>
+  <div class="handle">@Prax.Ben</div>
+</section>
+<script>
+document.fonts.ready.then(() => {
+  const box = document.querySelector('.text'), quote = document.querySelector('.quote');
+  let fs = 88;
+  quote.style.setProperty('--qs', fs + 'px');
+  while (box.scrollHeight > box.clientHeight + 1 && fs > 40) { fs -= 2; quote.style.setProperty('--qs', fs + 'px'); }
+  if (box.scrollHeight > box.clientHeight + 1) document.body.dataset.overflow = 'true';
+  document.body.dataset.ready = 'true';
+});
+</script>
+</body></html>
